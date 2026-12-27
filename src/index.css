@@ -1,0 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --ink: #0b0d12; --paper: #8a7f73; --surface: #ffffff; --accent: #4f46e5;
+  --panel: #0b0d12; --panelfg: #ffffff; --grid: rgba(255,255,255,.16);
+  color-scheme: light;
+}
+.dark {
+  --ink: #f1efe8; --paper: #0d0f15; --surface: #171a23; --accent: #8f89ff;
+  --panel: #1b1f2b; --panelfg: #f1efe8; --grid: rgba(241,239,232,.06);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-accent: var(--accent);
+  --color-panel: var(--panel);
+  --color-panelfg: var(--panelfg);
+  --color-lime: #c6f432;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+  body { transition: background-color .25s, color .25s; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  ::selection { background: var(--color-lime); color: #0b0d12; }
+}
+
+/* Vertical-line grid, fixed behind every section (same fade as the hero) */
+body::before {
+  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-image: linear-gradient(to right, var(--grid) 1px, transparent 1px);
+  background-size: 48px 100%;
+  mask-image: radial-gradient(ellipse at 70% 30%, #000 20%, transparent 70%);
+}
+@keyframes rise { from { opacity: 0; transform: translateY(14px) } to { opacity: 1; transform: none } }
+.rise { animation: rise .5s ease both; }
+
+/* Toolkit skill pills */
+.pill {
+  --ty: 0px; --sc: 1;
+  position: relative; display: inline-flex; align-items: center; gap: 6px; overflow: hidden; cursor: pointer;
+  transform: translateY(var(--ty)) scale(var(--sc));
+  transition: transform 180ms cubic-bezier(.34, 1.56, .64, 1), border-color 160ms ease-out, background-color 160ms ease-out,
+    color 160ms ease-out, box-shadow 220ms ease-out, opacity 220ms ease-out;
+}
+.pill[data-hl='true'] { --sc: 1.03; box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent), 0 6px 16px -6px var(--accent); }
+.pill:hover { --ty: -3px; border-color: var(--accent); opacity: 1; }
+.pill:active { --ty: -1px; --sc: .96; transition-duration: 80ms; }
+.pill:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pill::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(105deg, transparent 30%, rgba(198, 244, 50, .5) 50%, transparent 70%);
+  transform: translateX(-130%);
+}
+.pill:hover::after { transform: translateX(130%); transition: transform 480ms ease-out; }
+.pill .dot { width: 5px; height: 5px; border-radius: 9999px; background: currentColor; opacity: .45; transition: transform 180ms cubic-bezier(.34, 1.56, .64, 1), opacity 160ms, background-color 160ms; }
+.pill:hover .dot { transform: translateX(2px) scale(1.5); opacity: 1; background: var(--accent); }
+.pill[data-hl='true']:hover .dot { background: #c6f432; }
+.pill[data-pinned='true'] .dot { background: #c6f432; opacity: 1; transform: scale(1.5); box-shadow: 0 0 6px #c6f432; }
+.pill-in { animation: pillIn 260ms cubic-bezier(.34, 1.56, .64, 1) backwards; animation-delay: var(--d, 0ms); }
+.pill-bounce { animation: pillBounce 240ms cubic-bezier(.34, 1.56, .64, 1); }
+@keyframes pillIn { from { opacity: 0; transform: translateY(10px) scale(.82); } }
+@keyframes pillBounce { 0% { transform: scale(.96); } 60% { transform: scale(1.06); } 100% { transform: translateY(var(--ty)) scale(var(--sc)); } }
+@media (prefers-reduced-motion: reduce) {
+  .pill, .pill .dot, .pill::after { transition: none !important; }
+  .pill-in, .pill-bounce { animation: none !important; }
+  .pill:hover { --ty: 0px; }
+  .pill:hover::after { transform: translateX(-130%); }
+}

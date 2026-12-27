@@ -1,0 +1,11 @@
+{
+  "title": "Shaik Abdul Samad | AI & Software Engineering Portfolio",
+  "description": "Explore AI projects, research experience, education, and technical skills in a portfolio for graduate admissions committees, research labs, and engineering teams.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
