@@ -2,3 +2,4 @@
 favicon.png -filter -diff -merge -text
 logo.png -filter -diff -merge -text
 hero/*.jpg -filter -diff -merge -text
+Shaik_Abdul_Samad_Resume.pdf -filter -diff -merge -text
