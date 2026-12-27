@@ -114,6 +114,7 @@ export default function App() {
   const [open, setOpen] = useState<Project | null>(null)
   const [contact, setContact] = useState(false)
   const [resumeOpen, setResumeOpen] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
   const [role, setRole] = useState<Role>('All Skills')
   const go = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
   const [seen, setSeen] = useState(false)
@@ -152,23 +153,38 @@ export default function App() {
   return (
     <div className="min-h-screen">
       <header className="sticky top-0 z-40 border-b border-ink/10 bg-paper/70 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl items-center gap-2 px-6 py-3">
-          <a href="#top" aria-label="Shaik Abdul Samad, home" className="mr-4 grid h-10 w-10 place-items-center overflow-hidden rounded-xl bg-black transition hover:rotate-6"><img src="/logo.png" alt="" className="h-full w-full" /></a>
-          <nav className="hidden flex-1 items-center gap-1 lg:flex">
-            {nav.map(([l, id]) => <Button key={id} variant="ghost" href={`#${id}`} active={section === id}>{l}</Button>)}
-            <Button variant="ghost" href={GITHUB}>GitHub</Button>
-            <Button variant="ghost" href={LINKEDIN}>LinkedIn</Button>
-            <Button variant="ghost" onClick={() => setResumeOpen(true)}>Resume</Button>
-          </nav>
-          <div className="ml-auto flex items-center gap-2">
-            <button onClick={toggleTheme} aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'} title={dark ? 'Light theme' : 'Dark theme'}
-              className="grid h-10 w-10 cursor-pointer place-items-center rounded-full border border-ink/25 bg-surface/70 transition hover:border-ink active:scale-95">
-              {dark
-                ? <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-                : <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>}
+        <div className="mx-auto max-w-7xl px-4 py-3 sm:px-6">
+          <div className="flex items-center gap-2">
+            <a href="#top" aria-label="Shaik Abdul Samad, home" className="mr-1 grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-xl bg-black transition hover:rotate-6 sm:mr-2 lg:mr-4"><img src="/logo.png" alt="" className="h-full w-full" /></a>
+            <button type="button" aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => setMenuOpen(open => !open)}
+              className="grid h-10 w-10 shrink-0 cursor-pointer place-items-center rounded-full border border-ink/25 bg-surface/70 transition hover:border-ink active:scale-95 lg:hidden">
+              {menuOpen
+                ? <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="m6 6 12 12M18 6 6 18" /></svg>
+                : <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>}
             </button>
-            <Button variant="primary" onClick={() => setContact(true)}>Contact Me</Button>
+            <nav className="hidden flex-1 items-center gap-1 lg:flex">
+              {nav.map(([l, id]) => <Button key={id} variant="ghost" href={`#${id}`} active={section === id}>{l}</Button>)}
+              <Button variant="ghost" href={GITHUB}>GitHub</Button>
+              <Button variant="ghost" href={LINKEDIN}>LinkedIn</Button>
+              <Button variant="ghost" onClick={() => setResumeOpen(true)}>Resume</Button>
+            </nav>
+            <div className="ml-auto flex items-center gap-2">
+              <button onClick={toggleTheme} aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'} title={dark ? 'Light theme' : 'Dark theme'}
+                className="grid h-10 w-10 shrink-0 cursor-pointer place-items-center rounded-full border border-ink/25 bg-surface/70 transition hover:border-ink active:scale-95">
+                {dark
+                  ? <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+                  : <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>}
+              </button>
+              <Button variant="primary" className="hidden lg:inline-flex" onClick={() => setContact(true)}>Contact Me</Button>
+            </div>
           </div>
+          {menuOpen && <nav id="mobile-navigation" aria-label="Mobile navigation" className="mt-3 grid max-h-[calc(100dvh-5rem)] grid-cols-2 gap-1 overflow-y-auto border-t border-ink/10 pt-3 lg:hidden">
+            {nav.map(([l, id]) => <Button key={id} variant="ghost" href={`#${id}`} active={section === id} onClick={() => setMenuOpen(false)} className="w-full justify-start whitespace-normal text-left">{l}</Button>)}
+            <Button variant="ghost" href={GITHUB} onClick={() => setMenuOpen(false)} className="w-full justify-start">GitHub ↗</Button>
+            <Button variant="ghost" href={LINKEDIN} onClick={() => setMenuOpen(false)} className="w-full justify-start">LinkedIn ↗</Button>
+            <Button variant="ghost" onClick={() => { setMenuOpen(false); setResumeOpen(true) }} className="w-full justify-start">Resume</Button>
+            <Button variant="primary" onClick={() => { setMenuOpen(false); setContact(true) }} className="w-full">Contact Me</Button>
+          </nav>}
         </div>
       </header>
 
